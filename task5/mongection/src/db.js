@@ -29,6 +29,10 @@ const login = async (credentials) => {
     try {
         const { email, password } = credentials;
 
+        if (typeof email !== 'string' || typeof password !== 'string') {
+            throw new Error('Invalid input: email and password must be strings');
+        }
+
         const existsUser = await User.find({$and: [ { email: email}, { password: password} ]});
 
         if(!existsUser) { return null;}
